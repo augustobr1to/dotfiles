@@ -24,3 +24,4 @@ and `claudesc` aliases (see `.zsh_aliases`). Per-profile tooling — `rtk`,
 `caveman`, and a curated set of marketplace plugins — is installed into each
 config dir with `bin/claude-tooling-setup`. See
 [CLAUDE CODE TOOLING](docs/CLAUDE-TOOLING.md) for the plugin list and details.
+# dotfiles
