@@ -56,6 +56,13 @@ missing_pkgs() {
   done <"$1"
 }
 
+# Put a symlink to $1 at $2 with a rename, so a program watching $2 (Hyprland
+# reloads its config on change) never finds it missing.
+swap_link() {
+  run ln -s "$1" "$2.dot-new"
+  run mv -Tf "$2.dot-new" "$2"
+}
+
 step_packages() {
   local layer=$1 pkgs
   mapfile -t pkgs < <(missing_pkgs "$layer/packages.txt")
@@ -78,11 +85,11 @@ step_home() {
     say "link $dest"
     if [[ -e $dest || -L $dest ]]; then
       run mkdir -p "$BACKUP/home/$(dirname "$rel")"
-      run mv "$dest" "$BACKUP/home/$rel"
+      run cp -a "$dest" "$BACKUP/home/$rel"
       BACKED_UP=1
     fi
     run mkdir -p "$(dirname "$dest")"
-    run ln -s "$src" "$dest"
+    swap_link "$src" "$dest"
   done < <(files "$layer/home")
 }
 
@@ -201,8 +208,8 @@ cmd_add() {
       if [[ -e $other/home/$rel ]]; then layer=$other; fi
     done
     mkdir -p "$(dirname "$layer/home/$rel")"
-    mv -f "$abs" "$layer/home/$rel"
-    ln -s "$layer/home/$rel" "$abs"
+    cp -a "$abs" "$layer/home/$rel"
+    swap_link "$layer/home/$rel" "$abs"
     say "tracking ${layer#"$REPO"/}/home/$rel"
   done
 }
