@@ -33,12 +33,28 @@ fi
 # The fan driver is loaded at boot (system/etc/modules-load.d).
 [[ -d /sys/module/nct6687 ]] || reboot=1
 
-for unit in coolercontrold.service smartd.service rgb-redbull.service; do
+for unit in coolercontrold.service smartd.service; do
   if ! systemctl is-enabled -q "$unit"; then
     sudo systemctl enable "$unit"
     reboot=1
   fi
 done
+
+# RGB follows the Omarchy theme (system/usr/local/bin/rgb-theme). It replaced
+# the fixed Red Bull theme: remove what that one installed.
+old_rgb=(/etc/systemd/system/rgb-redbull.service /usr/local/bin/rgb-redbull /usr/local/bin/rgb-redbull-board)
+for file in "${old_rgb[@]}"; do
+  if [[ -e $file ]]; then
+    echo "rgb: removing the old Red Bull theme"
+    sudo systemctl disable rgb-redbull.service 2>/dev/null || true
+    sudo rm -f "${old_rgb[@]}"
+    sudo systemctl daemon-reload
+    break
+  fi
+done
+if ! systemctl is-enabled -q rgb-theme.service; then
+  sudo systemctl enable --now rgb-theme.service
+fi
 
 if ((reboot)); then
   echo "Reboot to finish (the disk passphrase has to be typed at the machine)."

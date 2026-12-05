@@ -5,7 +5,7 @@ dkms
 linux-omarchy-headers
 coolercontrold
 
-# RGB (see system/usr/local/bin/rgb-redbull)
+# RGB (see system/usr/local/bin/rgb-theme)
 openrgb
 
 # 32-bit Vulkan for Steam on the AMD GPU
