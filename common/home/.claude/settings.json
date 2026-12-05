@@ -1,70 +1,23 @@
 {
-  "model": "opus",
-  "effortLevel": "xhigh",
-  "modelSettings": {
-    "claude-opus-5": {
-      "effortLevel": "xhigh",
-      "autoCompactWindow": 1000000
-    },
-    "claude-fable-5": {
-      "effortLevel": "xhigh",
-      "autoCompactWindow": 1000000
-    },
-    "claude-fable-5-1": {
-      "effortLevel": "medium",
-      "autoCompactWindow": 1000000
-    },
-    "claude-opus-5-5": {
-      "effortLevel": "medium",
-      "autoCompactWindow": 1000000
-    },
-    "claude-haiku-5-5": {
-      "effortLevel": "high",
-      "autoCompactWindow": 1000000
-    },
-    "claude-fable-5-2": {
-      "effortLevel": "high",
-      "autoCompactWindow": 1000000
-    },
-    "claude-opus-4-8": {
-      "effortLevel": "high",
-      "autoCompactWindow": 1000000
-    },
-    "claude-sonnet-5-5": {
-      "autoCompactWindow": 1000000
-    },
-    "claude-sonnet-5": {
-      "autoCompactWindow": 1000000
-    },
-    "claude-opus-4-7": {
-      "autoCompactWindow": 1000000
-    }
-  },
-  "tui": "fullscreen",
-  "theme": "auto",
-  "autoCompactEnabled": true,
-  "agentPushNotifEnabled": true,
-  "skipWorkflowUsageWarning": true,
-  "skipAutoPermissionPrompt": true,
   "cleanupPeriodDays": 90,
   "includeCoAuthoredBy": false,
   "permissions": {
-    "defaultMode": "auto",
     "allow": [
       "Bash(npx tsc *)",
       "Bash(npx vite *)",
-      "Bash(gh auth *)",
-      "Bash(wrangler --version)",
-      "Bash(gh repo *)",
-      "Bash(wrangler whoami *)",
-      "Bash(gh api *)",
       "Bash(git add *)",
       "Bash(git init *)",
-      "Bash(wrangler pages *)",
-      "Bash(gh secret *)",
-      "Bash(gh run *)"
-    ]
+      "Bash(gh auth status)",
+      "Bash(gh repo view *)",
+      "Bash(gh run list *)",
+      "Bash(gh run view *)",
+      "Bash(gh run watch *)",
+      "Bash(wrangler --version)",
+      "Bash(wrangler whoami *)"
+    ],
+    "defaultMode": "auto"
   },
+  "model": "opus",
   "hooks": {
     "PreToolUse": [
       {
@@ -110,5 +63,51 @@
         "repo": "anthropics/claude-plugins-official"
       }
     }
-  }
+  },
+  "effortLevel": "xhigh",
+  "modelSettings": {
+    "claude-opus-5": {
+      "effortLevel": "xhigh",
+      "autoCompactWindow": 1000000
+    },
+    "claude-fable-5": {
+      "effortLevel": "xhigh",
+      "autoCompactWindow": 1000000
+    },
+    "claude-fable-5-1": {
+      "effortLevel": "medium",
+      "autoCompactWindow": 1000000
+    },
+    "claude-opus-5-5": {
+      "effortLevel": "medium",
+      "autoCompactWindow": 1000000
+    },
+    "claude-haiku-5-5": {
+      "effortLevel": "high",
+      "autoCompactWindow": 1000000
+    },
+    "claude-fable-5-2": {
+      "effortLevel": "high",
+      "autoCompactWindow": 1000000
+    },
+    "claude-opus-4-8": {
+      "effortLevel": "high",
+      "autoCompactWindow": 1000000
+    },
+    "claude-sonnet-5-5": {
+      "autoCompactWindow": 1000000
+    },
+    "claude-sonnet-5": {
+      "autoCompactWindow": 1000000
+    },
+    "claude-opus-4-7": {
+      "autoCompactWindow": 1000000
+    }
+  },
+  "tui": "fullscreen",
+  "skipWorkflowUsageWarning": true,
+  "theme": "auto",
+  "autoCompactEnabled": true,
+  "agentPushNotifEnabled": true,
+  "skipAutoPermissionPrompt": true
 }
