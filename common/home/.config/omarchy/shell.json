@@ -98,16 +98,17 @@
     "position": "top"
   },
   "dock": {
-    "autohide": true,
     "pinned": [
       "folio",
+      "gliff",
       "google-chrome",
       "omacalc",
       "omawrite",
       "X",
       "YouTube"
     ],
-    "position": "bottom"
+    "position": "bottom",
+    "visibility": "always"
   },
   "idle": {
     "lock": 300,
