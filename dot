@@ -8,22 +8,27 @@ Usage:
   dot apply [--dry-run] [--only packages|home|system|post]
   dot status
   dot add [--host] <file>...
+  dot optional
 
 Configuration lives in layers, applied in order: common/, then
 hosts/<hostname>/ (set DOT_HOST=<name> to use another host's layer).
 A layer may hold any of:
 
   packages.txt, aur.txt   package names, one per line
+  optional.txt            packages to offer, with a description; aur: prefix
   home/                   mirror of $HOME, symlinked file by file
   system/                 mirror of /, copied as root (never symlinked)
   post.sh                 idempotent commands for what is not a file
 
 apply   installs missing packages, links home/, copies system/, runs post.sh.
         Anything it replaces is kept in ~/dotfiles_backup_<timestamp>/.
+        Optional packages not decided yet on this machine are offered one by
+        one; the answers are kept in ~/.local/state/dot/optional.
 status  lists what is missing or has drifted; exits 1 if anything has.
 add     moves files from $HOME into common/home (or this host's layer with
         --host) and leaves symlinks in their place. On a file that is already
         tracked it takes the live copy, for when a program replaced the link.
+optional asks again about every optional package that is not installed.
 EOF
 }
 
@@ -32,6 +37,7 @@ HOST="${DOT_HOST:-$(uname -n)}"
 BACKUP="$HOME/dotfiles_backup_$(date +%Y%m%d%H%M%S)"
 BACKED_UP=0
 DRY=0
+CHOICES="${XDG_STATE_HOME:-$HOME/.local/state}/dot/optional"
 
 LAYERS=("$REPO/common")
 [[ -d $REPO/hosts/$HOST ]] && LAYERS+=("$REPO/hosts/$HOST")
@@ -74,6 +80,99 @@ step_packages() {
   if ((${#pkgs[@]})); then
     say "aur packages: ${pkgs[*]}"
     run omarchy-pkg-aur-add "${pkgs[@]}"
+  fi
+  step_optional "$layer"
+}
+
+# Optional packages in file $1 as "entry<TAB>description" lines, where entry
+# is the package name, prefixed with aur: for the AUR.
+optional_entries() {
+  local entry desc
+  [[ -f $1 ]] || return 0
+  while read -r entry desc || [[ -n $entry ]]; do
+    [[ -z $entry || $entry == \#* ]] && continue
+    printf '%s\t%s\n' "$entry" "$desc"
+  done <"$1"
+}
+
+# The answer recorded on this machine for entry $1: yes, no, or nothing.
+choice_of() {
+  [[ -f $CHOICES ]] || return 0
+  awk -v e="$1" '$1 == e { c = $2 } END { if (c != "") print c }' "$CHOICES"
+}
+
+record_choice() {
+  mkdir -p "$(dirname "$CHOICES")"
+  touch "$CHOICES"
+  awk -v e="$1" '$1 != e' "$CHOICES" >"$CHOICES.new"
+  printf '%s %s\n' "$1" "$2" >>"$CHOICES.new"
+  mv -f "$CHOICES.new" "$CHOICES"
+}
+
+# Ask about one package. Returns 0 for yes, 1 for no, 2 to stop asking.
+ask_optional() {
+  local name=$1 desc=$2 default=$3 reply rc=0
+  if command -v gum >/dev/null; then
+    gum confirm --default="$default" --affirmative=Install --negative=Skip \
+      "$name: $desc" </dev/tty || rc=$?
+    ((rc <= 1)) && return "$rc"
+    return 2
+  fi
+  read -rp "Install $name? $desc [y/N/q] " reply </dev/tty || return 2
+  case $reply in
+  [yY]*) return 0 ;;
+  [qQ]*) return 2 ;;
+  *) return 1 ;;
+  esac
+}
+
+# Offer the optional packages of layer $1 that are not installed: the
+# undecided ones, or with $2=all every one, then install those answered yes.
+step_optional() {
+  local layer=$1 which=${2:-new} entry desc name choice rc asked=0
+  local -a undecided=() repo=() aur=()
+  while IFS=$'\t' read -r entry desc; do
+    name=${entry#aur:}
+    pacman -Q -- "$name" &>/dev/null && continue
+    choice=$(choice_of "$entry")
+    if [[ -z $choice || $which == all ]]; then
+      undecided+=("$entry"$'\t'"$desc")
+    elif [[ $choice == yes ]]; then
+      if [[ $entry == aur:* ]]; then aur+=("$name"); else repo+=("$name"); fi
+    fi
+  done < <(optional_entries "$layer/optional.txt")
+
+  if ((${#undecided[@]})); then
+    if ((DRY)); then
+      say "optional, not decided on this machine: $(printf '%s\n' "${undecided[@]}" | cut -f1 | tr '\n' ' ')"
+    elif [[ ! -t 1 ]] || ! { : </dev/tty; } 2>/dev/null; then
+      say "optional: ${#undecided[@]} packages not decided; run \`dot optional\` in a terminal"
+    else
+      say "Optional packages in ${layer#"$REPO"/} (${#undecided[@]} to decide):"
+      for entry in "${undecided[@]}"; do
+        desc=${entry#*$'\t'} entry=${entry%%$'\t'*} name=${entry#aur:}
+        [[ $(choice_of "$entry") == yes ]] && choice=yes || choice=no
+        rc=0
+        ask_optional "$name" "$desc" "$choice" || rc=$?
+        ((rc == 2)) && { say "Stopped; the rest stay undecided."; break; }
+        if ((rc == 0)); then
+          record_choice "$entry" yes
+          if [[ $entry == aur:* ]]; then aur+=("$name"); else repo+=("$name"); fi
+        else
+          record_choice "$entry" no
+        fi
+        asked=$((asked + 1))
+      done
+    fi
+  fi
+
+  if ((${#repo[@]})); then
+    say "optional packages: ${repo[*]}"
+    run omarchy-pkg-add "${repo[@]}"
+  fi
+  if ((${#aur[@]})); then
+    say "optional aur packages: ${aur[*]}"
+    run omarchy-pkg-aur-add "${aur[@]}"
   fi
 }
 
@@ -186,7 +285,15 @@ cmd_status() {
       done < <(missing_pkgs "$layer/$list")
     done
   done
+  local undecided=0 entry
+  for layer in "${LAYERS[@]}"; do
+    while IFS=$'\t' read -r entry _; do
+      pacman -Q -- "${entry#aur:}" &>/dev/null && continue
+      [[ -z $(choice_of "$entry") ]] && undecided=$((undecided + 1))
+    done < <(optional_entries "$layer/optional.txt")
+  done
   say "$ok ok, $bad to fix (layers: ${LAYERS[*]#"$REPO"/})"
+  if ((undecided)); then say "$undecided optional packages not decided on this machine (dot optional)"; fi
   ((bad == 0))
 }
 
@@ -214,11 +321,19 @@ cmd_add() {
   done
 }
 
+cmd_optional() {
+  local layer
+  (($# == 0)) || die "optional: takes no arguments"
+  for layer in "${LAYERS[@]}"; do
+    step_optional "$layer" all
+  done
+}
+
 ((EUID)) || die "run as your user, not root; dot calls sudo where it needs to"
 
 cmd=${1:-}
 [[ $# -gt 0 ]] && shift
 case $cmd in
-  apply | status | add) "cmd_$cmd" "$@" ;;
+  apply | status | add | optional) "cmd_$cmd" "$@" ;;
   *) usage ;;
 esac

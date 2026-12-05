@@ -30,6 +30,29 @@ if [[ $git_email != *@users.noreply.github.com ]]; then
   echo "warning: global Git email is '${git_email:-unset}', not the GitHub noreply address" >&2
 fi
 
+# Claude Code plugins enabled in home/.claude/settings.json: add the
+# marketplaces they come from, then install the ones missing. Accounts added
+# with `omarchy agent account add claude` share ~/.claude's settings and plugins.
+if command -v claude >/dev/null && [[ -r ~/.claude/settings.json ]]; then
+  known=~/.claude/plugins/known_marketplaces.json
+  while IFS=$'\t' read -r name repo; do
+    if [[ ! -f $known ]] || ! jq -e --arg n "$name" 'has($n)' "$known" >/dev/null; then
+      echo "claude: adding plugin marketplace $name"
+      claude plugin marketplace add "$repo" >/dev/null
+    fi
+  done < <(jq -r '.extraKnownMarketplaces // {} | to_entries[]
+    | select(.value.source.source == "github") | [.key, .value.source.repo] | @tsv' ~/.claude/settings.json)
+
+  installed=$(claude plugin list 2>/dev/null || true)
+  while read -r plugin; do
+    if ! grep -qF "❯ $plugin" <<<"$installed"; then
+      echo "claude: installing plugin $plugin"
+      claude plugin install "$plugin" >/dev/null || echo "claude: could not install $plugin" >&2
+    fi
+  done < <(jq -r '.enabledPlugins // {} | to_entries[] | select(.value)
+    | .key | select(endswith("@builtin") | not)' ~/.claude/settings.json)
+fi
+
 # Joining the tailnet (`sudo tailscale up`) is a manual step: it needs a login.
 if ! systemctl is-enabled -q tailscaled.service; then
   sudo systemctl enable --now tailscaled.service

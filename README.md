@@ -20,6 +20,7 @@ Both kinds of layer have the same shape, and every part is optional:
 | Path | What it is | How it is applied |
 |---|---|---|
 | `packages.txt`, `aur.txt` | Package names, one per line | `omarchy-pkg-add`, `omarchy-pkg-aur-add` |
+| `optional.txt` | Packages with a description, `aur:` prefix for the AUR | Offered one by one; answers kept per machine |
 | `home/` | Mirror of `$HOME` | Symlinked file by file |
 | `system/` | Mirror of `/` | Copied as root, never symlinked |
 | `post.sh` | Idempotent commands for what is not a file | Run last |
@@ -40,6 +41,9 @@ Both kinds of layer have the same shape, and every part is optional:
    ```
 
    Files that `apply` replaces are kept in `~/dotfiles_backup_<timestamp>/`.
+   `apply` also asks about each optional package (`common/optional.txt`);
+   the answers are kept in `~/.local/state/dot/optional`, and
+   `./dot optional` asks again.
 3. Reboot when `apply` says so (kernel parameter, fan driver, data disks).
 4. Do the manual steps below.
 
@@ -52,11 +56,32 @@ Secrets are not in this repository, so these have to be redone by hand:
   `--key="<public key>"`) installs the server, opens the firewall and
   authorizes the key.
 - **GitHub CLI**: `gh auth login`.
+- **Claude accounts**: the first `claude` login is the main account. Add the
+  others with `omarchy agent account add claude <label>` and switch with
+  `omarchy agent account use <label>`; they share `~/.claude/settings.json`,
+  the instructions and the plugins.
 - **Tailscale**: `sudo tailscale up`.
 - **Sign in again**: Chrome, Claude Code and Claude Desktop, Codex,
   Antigravity, opencode, Superwhisper, Steam.
 - **CoolerControl**: open `http://localhost:11987` and set a password; a fresh
   install comes with the default one.
+
+## Shell
+
+Bash, as Omarchy ships it. `~/.bashrc` is Omarchy's own plus three files in
+`~/.config/bash/`: `env.sh` (tool paths, only for tools that are installed),
+`aliases.sh` and `functions.sh`. Omarchy's aliases and functions stay; these
+add to them.
+
+## Coding agents
+
+- `~/.agents/AGENTS.md` holds the instructions for every agent; Omarchy links
+  it into each one (`~/.claude/CLAUDE.md` points at it).
+- `~/.claude/settings.json`: model and effort, permissions, the `rtk` hook,
+  status line and plugins. `post.sh` installs the enabled plugins.
+- Claude Code may rewrite `settings.json` when you change a setting inside it.
+  `./dot status` then shows it as `differs`; `./dot add ~/.claude/settings.json`
+  keeps the new version.
 
 ## Git identity
 
