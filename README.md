@@ -30,12 +30,10 @@ Both kinds of layer have the same shape, and every part is optional:
 
 1. Install Omarchy. Give the machine the same hostname as its layer in `hosts/`
    (`omarchy` for the desktop), or pass `DOT_HOST=<name>` to `dot` below.
-2. Sign in to GitHub (the repository is private), clone and apply:
+2. Clone and apply:
 
    ```sh
-   omarchy-pkg-add github-cli
-   gh auth login
-   gh repo clone augustobr1to/dotfiles ~/Work/augusto/dotfiles
+   git clone https://github.com/augustobr1to/dotfiles.git ~/Work/augusto/dotfiles
    cd ~/Work/augusto/dotfiles
    ./dot apply --dry-run   # shows what would change
    ./dot apply             # asks for the sudo password
@@ -53,6 +51,7 @@ Secrets are not in this repository, so these have to be redone by hand:
 - **Remote login**: `omarchy-setup-security-sshd --gh-keys <github-user>` (or
   `--key="<public key>"`) installs the server, opens the firewall and
   authorizes the key.
+- **GitHub CLI**: `gh auth login`.
 - **Tailscale**: `sudo tailscale up`.
 - **Sign in again**: Chrome, Claude Code and Claude Desktop, Codex,
   Antigravity, opencode, Superwhisper, Steam.
