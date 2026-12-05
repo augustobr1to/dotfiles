@@ -58,6 +58,38 @@ Secrets are not in this repository, so these have to be redone by hand:
 - **CoolerControl**: open `http://localhost:11987` and set a password; a fresh
   install comes with the default one.
 
+## Git identity
+
+`~/.config/git/config` sets the default identity on every machine: my GitHub
+noreply address, so commits link to my account without exposing a mailbox.
+`useConfigOnly` stops Git from making up an identity from `user@hostname`.
+
+Work and client addresses are never written in this repository. They go in
+`~/.config/git/config.local`, which `dot apply` creates once from
+`config.local.example` and then leaves alone:
+
+```ini
+# ~/.config/git/config.local
+[includeIf "gitdir:~/Work/acme/"]
+	path = ~/.config/git/identity-acme
+
+# ~/.config/git/identity-acme
+[user]
+	email = you@acme.example
+```
+
+Every repository below `~/Work/acme/` then commits with that address. For a
+single repository, run `git config user.email you@acme.example` inside it.
+`git config --show-origin user.email` shows which identity a repository will
+use and which file it comes from.
+
+The Git files are plain Git configuration and work the same on macOS and
+Linux. `dot` itself only runs on Omarchy.
+
+On GitHub, *Settings > Emails > Keep my email addresses private* and *Block
+command line pushes that expose my email* make the server refuse a push that
+carries another address of mine.
+
 ## Day to day
 
 ```sh

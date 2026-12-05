@@ -1,0 +1,25 @@
+# Machine-local Git settings. `dot apply` copies this file to
+# ~/.config/git/config.local once and never touches it again; that copy is not
+# tracked, so work and client addresses stay out of the dotfiles repository.
+#
+# The global identity is the GitHub noreply address set in ~/.config/git/config.
+# Override it here, by directory, for the projects that need another one.
+#
+# 1. One file per identity, for example ~/.config/git/identity-acme:
+#
+#      [user]
+#      	email = you@acme.example
+#
+# 2. Point the directories that use it at that file. The trailing slash makes
+#    it apply to every repository below the directory:
+#
+#      [includeIf "gitdir:~/Work/acme/"]
+#      	path = ~/.config/git/identity-acme
+#
+# For a single repository, set it in the repository instead:
+#
+#      git config user.email you@acme.example
+#
+# Check which identity a repository will commit with, and where it comes from:
+#
+#      git config --show-origin user.email
