@@ -1,0 +1,217 @@
+#!/usr/bin/env bash
+# dot: apply, inspect and extend this Omarchy dotfiles repository.
+set -euo pipefail
+
+usage() {
+  cat <<'EOF'
+Usage:
+  dot apply [--dry-run] [--only packages|home|system|post]
+  dot status
+  dot add [--host] <file>...
+
+Configuration lives in layers, applied in order: common/, then
+hosts/<hostname>/ (set DOT_HOST=<name> to use another host's layer).
+A layer may hold any of:
+
+  packages.txt, aur.txt   package names, one per line
+  home/                   mirror of $HOME, symlinked file by file
+  system/                 mirror of /, copied as root (never symlinked)
+  post.sh                 idempotent commands for what is not a file
+
+apply   installs missing packages, links home/, copies system/, runs post.sh.
+        Anything it replaces is kept in ~/dotfiles_backup_<timestamp>/.
+status  lists what is missing or has drifted; exits 1 if anything has.
+add     moves files from $HOME into common/home (or this host's layer with
+        --host) and leaves symlinks in their place. On a file that is already
+        tracked it takes the live copy, for when a program replaced the link.
+EOF
+}
+
+REPO="$(cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")" && pwd)"
+HOST="${DOT_HOST:-$(uname -n)}"
+BACKUP="$HOME/dotfiles_backup_$(date +%Y%m%d%H%M%S)"
+BACKED_UP=0
+DRY=0
+
+LAYERS=("$REPO/common")
+[[ -d $REPO/hosts/$HOST ]] && LAYERS+=("$REPO/hosts/$HOST")
+
+die() { printf 'dot: %s\n' "$*" >&2; exit 1; }
+say() { printf '%s\n' "$*"; }
+run() { if ((DRY)); then say "  would run: $*"; else "$@"; fi; }
+
+# Files under directory $1, relative to it, NUL-separated.
+files() {
+  [[ -d $1 ]] || return 0
+  (cd "$1" && find . \( -type f -o -type l \) -print0 | sort -z)
+}
+
+# Package names listed in file $1 that are not installed.
+missing_pkgs() {
+  local pkg
+  [[ -f $1 ]] || return 0
+  while read -r pkg _ || [[ -n $pkg ]]; do
+    [[ -z $pkg || $pkg == \#* ]] && continue
+    pacman -Q -- "$pkg" &>/dev/null || say "$pkg"
+  done <"$1"
+}
+
+step_packages() {
+  local layer=$1 pkgs
+  mapfile -t pkgs < <(missing_pkgs "$layer/packages.txt")
+  if ((${#pkgs[@]})); then
+    say "packages: ${pkgs[*]}"
+    run omarchy-pkg-add "${pkgs[@]}"
+  fi
+  mapfile -t pkgs < <(missing_pkgs "$layer/aur.txt")
+  if ((${#pkgs[@]})); then
+    say "aur packages: ${pkgs[*]}"
+    run omarchy-pkg-aur-add "${pkgs[@]}"
+  fi
+}
+
+step_home() {
+  local layer=$1 rel src dest
+  while IFS= read -r -d '' rel; do
+    rel=${rel#./} src=$layer/home/$rel dest=$HOME/$rel
+    [[ -L $dest && $dest -ef $src ]] && continue
+    say "link $dest"
+    if [[ -e $dest || -L $dest ]]; then
+      run mkdir -p "$BACKUP/home/$(dirname "$rel")"
+      run mv "$dest" "$BACKUP/home/$rel"
+      BACKED_UP=1
+    fi
+    run mkdir -p "$(dirname "$dest")"
+    run ln -s "$src" "$dest"
+  done < <(files "$layer/home")
+}
+
+# Root-owned copies, not symlinks: a unit that runs as root must not execute
+# or read a file the user can edit.
+step_system() {
+  local layer=$1 rel src dest mode changed=0
+  while IFS= read -r -d '' rel; do
+    rel=${rel#./} src=$layer/system/$rel dest=/$rel
+    cmp -s "$src" "$dest" 2>/dev/null && continue
+    mode=644
+    [[ -x $src ]] && mode=755
+    say "install $dest (root, $mode)"
+    if [[ -e $dest ]]; then
+      run mkdir -p "$BACKUP/system/$(dirname "$rel")"
+      run sudo cp -a "$dest" "$BACKUP/system/$rel"
+      BACKED_UP=1
+    fi
+    run sudo install -D -o root -g root -m "$mode" "$src" "$dest"
+    changed=1
+  done < <(files "$layer/system")
+  if ((changed)); then run sudo systemctl daemon-reload; fi
+}
+
+step_post() {
+  local layer=$1
+  if [[ -f $layer/post.sh ]]; then
+    say "post: ${layer#"$REPO"/}/post.sh"
+    run bash "$layer/post.sh"
+  fi
+}
+
+cmd_apply() {
+  local only="" step layer
+  while (($#)); do
+    case $1 in
+      -n | --dry-run) DRY=1 ;;
+      --only)
+        only=${2:-}
+        shift
+        ;;
+      *) die "apply: unknown option $1" ;;
+    esac
+    shift
+  done
+  case $only in
+    "" | packages | home | system | post) ;;
+    *) die "apply: unknown step '$only'" ;;
+  esac
+
+  for step in packages home system post; do
+    [[ -z $only || $only == "$step" ]] || continue
+    for layer in "${LAYERS[@]}"; do
+      "step_$step" "$layer"
+    done
+  done
+  if ((BACKED_UP && !DRY)); then say "Replaced files were kept in $BACKUP"; fi
+}
+
+cmd_status() {
+  local layer rel src dest list pkg ok=0 bad=0
+  flag() {
+    printf '%-13s %s\n' "$1" "$2"
+    bad=$((bad + 1))
+  }
+  for layer in "${LAYERS[@]}"; do
+    while IFS= read -r -d '' rel; do
+      rel=${rel#./} src=$layer/home/$rel dest=$HOME/$rel
+      if [[ -L $dest && $dest -ef $src ]]; then
+        ok=$((ok + 1))
+      elif [[ ! -e $dest && ! -L $dest ]]; then
+        flag missing "$dest"
+      elif cmp -s "$src" "$dest"; then
+        flag unlinked "$dest"
+      else
+        flag differs "$dest"
+      fi
+    done < <(files "$layer/home")
+
+    while IFS= read -r -d '' rel; do
+      rel=${rel#./} src=$layer/system/$rel dest=/$rel
+      if cmp -s "$src" "$dest" 2>/dev/null; then
+        ok=$((ok + 1))
+      elif [[ ! -e $dest ]]; then
+        flag missing "$dest"
+      else
+        flag differs "$dest"
+      fi
+    done < <(files "$layer/system")
+
+    for list in packages.txt aur.txt; do
+      while read -r pkg; do
+        flag "not installed" "$pkg"
+      done < <(missing_pkgs "$layer/$list")
+    done
+  done
+  say "$ok ok, $bad to fix (layers: ${LAYERS[*]#"$REPO"/})"
+  ((bad == 0))
+}
+
+cmd_add() {
+  local want=$REPO/common layer other file abs rel
+  if [[ ${1:-} == --host ]]; then
+    want=$REPO/hosts/$HOST
+    shift
+  fi
+  (($#)) || die "add: give at least one file under $HOME"
+  for file; do
+    abs=$(realpath -s -- "$file")
+    [[ $abs == "$HOME"/* ]] || die "add: $file is not under $HOME"
+    [[ -f $abs && ! -L $abs ]] || die "add: $file is not a regular file"
+    rel=${abs#"$HOME"/}
+    # A file that is already tracked stays in the layer it is in.
+    layer=$want
+    for other in "${LAYERS[@]}"; do
+      if [[ -e $other/home/$rel ]]; then layer=$other; fi
+    done
+    mkdir -p "$(dirname "$layer/home/$rel")"
+    mv -f "$abs" "$layer/home/$rel"
+    ln -s "$layer/home/$rel" "$abs"
+    say "tracking ${layer#"$REPO"/}/home/$rel"
+  done
+}
+
+((EUID)) || die "run as your user, not root; dot calls sudo where it needs to"
+
+cmd=${1:-}
+[[ $# -gt 0 ]] && shift
+case $cmd in
+  apply | status | add) "cmd_$cmd" "$@" ;;
+  *) usage ;;
+esac

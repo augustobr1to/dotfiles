@@ -1,0 +1,13 @@
+# Working notes, not part of the dotfiles
+tasks/
+
+# Never commit secrets, even when a config dir is added wholesale
+*credentials*
+*.key
+*.pem
+id_*
+service.json
+.env*
+
+# OS noise
+.DS_Store
