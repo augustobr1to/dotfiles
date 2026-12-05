@@ -1,0 +1,123 @@
+#!/usr/bin/env python3
+"""Paint the RGB devices in the colour of the current Omarchy theme.
+
+Usage: rgb-theme [THEME_DIR]
+
+THEME_DIR defaults to ~/.local/state/omarchy/current/theme. Everything takes
+the theme's RGB colour (keyboard.rgb, or `accent` from colors.toml when the
+theme has none). The centre of each RAM stick and of the keyboard gets the
+theme's foreground as a highlight.
+
+Run at boot and after resume by rgb-theme.service, and on every theme change
+by the theme-set hook in ~/.config/omarchy/hooks/theme-set.d/.
+"""
+import fcntl
+import os
+import re
+import stat
+import subprocess
+import sys
+import tomllib
+from pathlib import Path
+
+# LEDs are driven linearly while theme colours are sRGB, so a colour sent as
+# it is looks washed out. 2.2 is the sRGB gamma; 1.0 sends the colour as it is.
+LED_GAMMA = 2.2
+
+OPENRGB = ["openrgb", "--noautoconnect", "--config", "/etc/openrgb"]
+RAM_DEVICES = ["0", "1"]  # Corsair Vengeance RGB Pro, 10 LEDs each
+RAM_HIGHLIGHT = {4, 5}
+# "direct" lasts until power off. "custom" is stored on the stick, but the
+# sticks did not keep the pattern when it was tried.
+RAM_MODE = "direct"
+KEYBOARD = "Keychron Gaming Keyboard 1"
+KEYBOARD_LEDS = 84
+# The centre columns, by the index OpenRGB gives each key.
+KEYBOARD_HIGHLIGHT = {30, 31, *range(34, 50)}
+MOUSE = "Redragon M808 Storm"  # a single LED
+BOARD_ZONES = ["JRGB1", "JRAINBOW1", "JRAINBOW2", "ONBOARD"]
+
+HEX = re.compile(r"#?([0-9a-fA-F]{6})\s*")
+
+
+def led(colour, source):
+    """An sRGB colour such as '#f38d70' as the RRGGBB to send to an LED."""
+    match = HEX.fullmatch(colour) if isinstance(colour, str) else None
+    if not match:
+        # Never print the value: see read_theme_file.
+        sys.exit(f"rgb-theme: {source} does not hold a colour")
+    channels = bytes.fromhex(match[1])
+    return "".join("%02X" % round(255 * (c / 255) ** LED_GAMMA) for c in channels)
+
+
+def read_theme_file(theme, name):
+    """The text of a small file in the theme directory, or None if absent.
+
+    The service runs as root while the theme belongs to the desktop user, who
+    could point these names at a file only root can read. So the last path
+    component is never followed as a symlink, the file must be a regular one
+    owned by the owner of the theme directory, and its contents are never
+    printed.
+    """
+    try:
+        fd = os.open(theme / name, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
+    except FileNotFoundError:
+        return None
+    with os.fdopen(fd) as file:
+        info = os.fstat(fd)
+        if not stat.S_ISREG(info.st_mode) or info.st_uid != os.lstat(theme).st_uid:
+            raise PermissionError(f"{name} is not a regular file of the theme's owner")
+        return file.read(64 * 1024)
+
+
+def theme_colours(theme):
+    colours = tomllib.loads(read_theme_file(theme, "colors.toml") or "")
+    base = read_theme_file(theme, "keyboard.rgb")
+    if base is None:
+        base = colours.get("accent")
+    return led(base, "keyboard.rgb or accent"), led(colours.get("foreground"), "foreground")
+
+
+def openrgb(what, *args):
+    done = subprocess.run(OPENRGB + list(args), stdout=subprocess.DEVNULL)
+    if done.returncode:
+        print(f"rgb-theme: {what} not painted", file=sys.stderr)
+    return done.returncode == 0
+
+
+def main():
+    if len(sys.argv) > 2 or sys.argv[1:2] in (["-h"], ["--help"]):
+        sys.exit(__doc__)
+    default = Path.home() / ".local/state/omarchy/current/theme"
+    theme = Path(sys.argv[1]) if len(sys.argv) == 2 else default
+    try:
+        base, highlight = theme_colours(theme)
+    except tomllib.TOMLDecodeError:
+        sys.exit(f"rgb-theme: colors.toml in {theme} is not valid TOML")
+    except OSError as error:
+        sys.exit(f"rgb-theme: cannot read the theme in {theme}: {error.strerror or error}")
+
+    # One run at a time: a quick second theme switch waits for the first.
+    lock = open(__file__)
+    fcntl.flock(lock, fcntl.LOCK_EX)
+    print(f"rgb-theme: base {base}, highlight {highlight} ({theme})", flush=True)
+
+    # The board goes through its own tool, never through openrgb: OpenRGB 1.1
+    # alternates on this board, so painting the same colour twice writes black.
+    board = Path(__file__).resolve().with_name("rgb-board")
+    ok = subprocess.run([board, *(f"{zone}={base}" for zone in BOARD_ZONES)]).returncode == 0
+
+    ram = ",".join(highlight if i in RAM_HIGHLIGHT else base for i in range(10))
+    args = [arg for device in RAM_DEVICES for arg in ("-d", device, "-m", RAM_MODE, "-c", ram)]
+    ok = openrgb("RAM", *args) and ok
+
+    # Separate calls, so an unplugged keyboard or mouse does not stop the rest.
+    keys = ",".join(highlight if i in KEYBOARD_HIGHLIGHT else base for i in range(KEYBOARD_LEDS))
+    openrgb("keyboard", "-d", KEYBOARD, "-m", "custom", "-c", keys)
+    openrgb("mouse", "-d", MOUSE, "-m", "static", "-c", base)
+
+    sys.exit(0 if ok else 1)
+
+
+if __name__ == "__main__":
+    main()

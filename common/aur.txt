@@ -1,0 +1,5 @@
+# AUR packages, installed with omarchy-pkg-aur-add (yay).
+
+# Token-saving proxy for coding agents; Claude Code's Bash hook calls `rtk hook claude`
+# (see home/.claude/settings.json). This is rtk-ai/rtk, not the unrelated "Rust Type Kit".
+rtk

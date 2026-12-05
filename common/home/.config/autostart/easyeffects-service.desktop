@@ -1,0 +1,5 @@
+[Desktop Entry]
+Type=Application
+Name=Easy Effects (background)
+Exec=easyeffects --service-mode -w
+X-GNOME-Autostart-enabled=true

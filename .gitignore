@@ -1,8 +1,18 @@
-# Claude Code session history — not part of the dotfiles
-.remember/
+# Working notes, not part of the dotfiles
+tasks/
 
-# Installer backups
-dotfiles_backup_*/
+# Never commit secrets, even when a config dir is added wholesale
+*credentials*
+*.key
+*.pem
+id_*
+service.json
+config.local
+identity-*
+.env*
 
 # OS noise
 .DS_Store
+
+# Python bytecode
+__pycache__/

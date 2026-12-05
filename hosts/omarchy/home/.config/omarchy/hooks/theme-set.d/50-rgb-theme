@@ -1,0 +1,4 @@
+#!/bin/bash
+# Repaint the RGB devices when the Omarchy theme changes. Detached, because
+# OpenRGB takes a few seconds and the theme switch should not wait for it.
+setsid -f /usr/local/bin/rgb-theme >/dev/null 2>&1
