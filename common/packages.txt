@@ -1,0 +1,29 @@
+# Packages added on top of the Omarchy base, one per line.
+# Installed with omarchy-pkg-add (official and [omarchy] repositories).
+
+# Terminal and editors
+ghostty
+neovim
+zed
+omazed
+
+# Audio (EasyEffects presets live in home/.local/share/easyeffects)
+easyeffects
+calf
+lsp-plugins-lv2
+
+# Coding agents
+claude-code
+claude-desktop
+openai-codex
+openai-codex-desktop
+opencode
+antigravity
+antigravity-cli
+muse-code
+
+# Tools and services
+github-cli
+tailscale
+fwupd
+steam

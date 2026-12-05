@@ -1,0 +1,11 @@
+[Unit]
+Description=Tema RGB Red Bull Racing (OpenRGB)
+After=systemd-modules-load.service suspend.target hibernate.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/rgb-redbull
+TimeoutStartSec=120
+
+[Install]
+WantedBy=multi-user.target suspend.target hibernate.target

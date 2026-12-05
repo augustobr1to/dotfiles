@@ -1,0 +1,5 @@
+# AUR packages, installed with omarchy-pkg-aur-add (yay).
+
+# Out-of-tree driver for the board's NCT6687D chip; the in-tree nct6683 can
+# read the fans but not set their speed, so it is blacklisted.
+nct6687d-dkms-git

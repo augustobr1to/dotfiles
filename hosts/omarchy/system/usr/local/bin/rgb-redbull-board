@@ -1,0 +1,94 @@
+#!/usr/bin/env python3
+"""Grava cor fixa nas zonas RGB da placa-mae MSI (Mystic Light, pacote de 185 bytes).
+
+Uso: rgb-redbull-board [--no-save] ZONA=RRGGBB ...
+Zonas: JRGB1 JRAINBOW1 JRAINBOW2 ONBOARD
+
+Fala direto com o controlador em vez de usar o openrgb: o CLI do OpenRGB 1.1 alterna
+o resultado nesta placa (reaplicar o mesmo tema grava preto). Aqui o pacote atual e
+lido, so as zonas pedidas sao alteradas, e o resultado e conferido por leitura.
+Com o save ligado (padrao) o controlador guarda as cores e as mostra desde a energizacao.
+"""
+import fcntl
+import glob
+import sys
+import time
+
+USB_ID = "00001462:00007C56"
+SIZE = 185
+REPORT_ID = 0x52
+HIDIOCSFEATURE = 0xC0004806 | (SIZE << 16)
+HIDIOCGFEATURE = 0xC0004807 | (SIZE << 16)
+STATIC = 1
+SAVE_OFFSET = 184
+# Cada bloco: efeito, cor (3), velocidade/brilho, cor2 (3), flags, reserva.
+ZONES = {
+    "JRGB1": [1],
+    "JRAINBOW1": [31],
+    "JRAINBOW2": [42],
+    "ONBOARD": [74, 84, 94, 104, 114, 124, 134],
+}
+
+
+def find_device():
+    for uevent in glob.glob("/sys/class/hidraw/hidraw*/device/uevent"):
+        with open(uevent) as fh:
+            if USB_ID in fh.read().upper():
+                return "/dev/" + uevent.split("/")[4]
+    sys.exit("rgb-redbull-board: controlador Mystic Light nao encontrado")
+
+
+def read(dev):
+    buf = bytearray(SIZE)
+    buf[0] = REPORT_ID
+    fcntl.ioctl(dev, HIDIOCGFEATURE, buf, True)
+    if buf[0] != REPORT_ID:
+        sys.exit("rgb-redbull-board: resposta inesperada do controlador")
+    return buf
+
+
+def describe(buf):
+    return " ".join(
+        "%s=%02X%02X%02X" % (name, *buf[offs[0] + 1 : offs[0] + 4]) if buf[offs[0]] == STATIC and buf[offs[0] + 8] & 0x80
+        else "%s=efeito%d" % (name, buf[offs[0]])
+        for name, offs in ZONES.items()
+    )
+
+
+def main():
+    args = sys.argv[1:]
+    save = "--no-save" not in args
+    wanted = {}
+    for arg in args:
+        if arg == "--no-save":
+            continue
+        zone, _, color = arg.partition("=")
+        if zone not in ZONES or len(color) != 6:
+            sys.exit(__doc__)
+        wanted[zone] = bytes.fromhex(color)
+    if not wanted:
+        sys.exit(__doc__)
+
+    with open(find_device(), "rb+", buffering=0) as dev:
+        packet = read(dev)
+        print("rgb-redbull-board: antes  " + describe(packet))
+        for zone, color in wanted.items():
+            for off in ZONES[zone]:
+                packet[off] = STATIC
+                packet[off + 1 : off + 4] = color
+                packet[off + 5 : off + 8] = color
+                packet[off + 8] |= 0x80  # usa a cor escolhida, nao o arco-iris
+                packet[off + 9] = 0
+        packet[SAVE_OFFSET] = 1 if save else 0
+        fcntl.ioctl(dev, HIDIOCSFEATURE, packet, True)
+        time.sleep(0.5)
+        after = read(dev)
+        print("rgb-redbull-board: depois " + describe(after))
+        for zone, color in wanted.items():
+            for off in ZONES[zone]:
+                if after[off] != STATIC or bytes(after[off + 1 : off + 4]) != color or not after[off + 8] & 0x80:
+                    sys.exit("rgb-redbull-board: a zona %s nao ficou com a cor pedida" % zone)
+
+
+if __name__ == "__main__":
+    main()

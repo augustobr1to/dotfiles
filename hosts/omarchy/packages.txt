@@ -1,0 +1,16 @@
+# Packages for this machine's hardware: MSI B550 Gaming Plus, RX 9060 XT.
+
+# Fan control: nct6687 driver (DKMS, see aur.txt) + CoolerControl daemon
+dkms
+linux-omarchy-headers
+coolercontrold
+
+# RGB (see system/usr/local/bin/rgb-redbull)
+openrgb
+
+# 32-bit Vulkan for Steam on the AMD GPU
+lib32-vulkan-radeon
+
+# Disk health (see system/etc/smartd.conf)
+smartmontools
+nvme-cli

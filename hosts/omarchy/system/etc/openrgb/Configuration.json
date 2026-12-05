@@ -1,0 +1,1389 @@
+{
+    "controllers": [
+        {
+            "active_mode": 1,
+            "colors": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                11801600,
+                11801600,
+                11801600,
+                11801600,
+                11801600,
+                11801600,
+                11801600,
+                11801600,
+                11801600,
+                11801600,
+                11801600,
+                11801600,
+                11801600,
+                11801600,
+                11801600,
+                11801600,
+                11801600,
+                11801600,
+                11801600,
+                11801600,
+                11801600,
+                11801600,
+                11801600,
+                11801600,
+                11801600,
+                11801600,
+                11801600,
+                11801600,
+                11801600,
+                11801600,
+                11801600,
+                11801600,
+                11801600,
+                11801600,
+                11801600,
+                11801600,
+                11801600,
+                11801600,
+                11801600,
+                11801600,
+                11801600,
+                11801600,
+                11801600,
+                11801600,
+                11801600,
+                11801600,
+                11801600,
+                11801600,
+                11801600,
+                11801600,
+                11801600,
+                11801600,
+                11801600,
+                11801600,
+                11801600,
+                11801600,
+                11801600,
+                11801600,
+                11801600,
+                11801600,
+                11801600,
+                11801600,
+                11801600,
+                11801600,
+                11801600,
+                11801600,
+                11801600,
+                11801600,
+                11801600,
+                11801600,
+                11801600,
+                11801600,
+                11801600,
+                11801600,
+                11801600,
+                11801600,
+                11801600,
+                11801600,
+                11801600,
+                11801600,
+                11801600,
+                11801600,
+                11801600,
+                11801600,
+                11801600,
+                11801600,
+                11801600,
+                11801600,
+                11801600,
+                11801600,
+                11801600,
+                11801600,
+                11801600,
+                11801600,
+                11801600,
+                11801600,
+                11801600,
+                11801600,
+                11801600,
+                11801600,
+                11801600,
+                11801600,
+                11801600,
+                11801600,
+                11801600,
+                11801600,
+                11801600,
+                11801600,
+                11801600,
+                11801600,
+                11801600,
+                11801600,
+                11801600,
+                11801600,
+                11801600,
+                11801600,
+                11801600,
+                11801600,
+                11801600,
+                11801600,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+            ],
+            "configuration": null,
+            "description": "MSI Mystic Light Device (185-byte)",
+            "display_name": "",
+            "flags": 1,
+            "leds": [
+                {
+                    "name": "JRGB1, LED 1"
+                },
+                {
+                    "name": "JRAINBOW1, LED 1"
+                },
+                {
+                    "name": "JRAINBOW1, LED 2"
+                },
+                {
+                    "name": "JRAINBOW1, LED 3"
+                },
+                {
+                    "name": "JRAINBOW1, LED 4"
+                },
+                {
+                    "name": "JRAINBOW1, LED 5"
+                },
+                {
+                    "name": "JRAINBOW1, LED 6"
+                },
+                {
+                    "name": "JRAINBOW1, LED 7"
+                },
+                {
+                    "name": "JRAINBOW1, LED 8"
+                },
+                {
+                    "name": "JRAINBOW1, LED 9"
+                },
+                {
+                    "name": "JRAINBOW1, LED 10"
+                },
+                {
+                    "name": "JRAINBOW1, LED 11"
+                },
+                {
+                    "name": "JRAINBOW1, LED 12"
+                },
+                {
+                    "name": "JRAINBOW1, LED 13"
+                },
+                {
+                    "name": "JRAINBOW1, LED 14"
+                },
+                {
+                    "name": "JRAINBOW1, LED 15"
+                },
+                {
+                    "name": "JRAINBOW1, LED 16"
+                },
+                {
+                    "name": "JRAINBOW1, LED 17"
+                },
+                {
+                    "name": "JRAINBOW1, LED 18"
+                },
+                {
+                    "name": "JRAINBOW1, LED 19"
+                },
+                {
+                    "name": "JRAINBOW1, LED 20"
+                },
+                {
+                    "name": "JRAINBOW1, LED 21"
+                },
+                {
+                    "name": "JRAINBOW1, LED 22"
+                },
+                {
+                    "name": "JRAINBOW1, LED 23"
+                },
+                {
+                    "name": "JRAINBOW1, LED 24"
+                },
+                {
+                    "name": "JRAINBOW1, LED 25"
+                },
+                {
+                    "name": "JRAINBOW1, LED 26"
+                },
+                {
+                    "name": "JRAINBOW1, LED 27"
+                },
+                {
+                    "name": "JRAINBOW1, LED 28"
+                },
+                {
+                    "name": "JRAINBOW1, LED 29"
+                },
+                {
+                    "name": "JRAINBOW1, LED 30"
+                },
+                {
+                    "name": "JRAINBOW1, LED 31"
+                },
+                {
+                    "name": "JRAINBOW1, LED 32"
+                },
+                {
+                    "name": "JRAINBOW1, LED 33"
+                },
+                {
+                    "name": "JRAINBOW1, LED 34"
+                },
+                {
+                    "name": "JRAINBOW1, LED 35"
+                },
+                {
+                    "name": "JRAINBOW1, LED 36"
+                },
+                {
+                    "name": "JRAINBOW1, LED 37"
+                },
+                {
+                    "name": "JRAINBOW1, LED 38"
+                },
+                {
+                    "name": "JRAINBOW1, LED 39"
+                },
+                {
+                    "name": "JRAINBOW1, LED 40"
+                },
+                {
+                    "name": "JRAINBOW1, LED 41"
+                },
+                {
+                    "name": "JRAINBOW1, LED 42"
+                },
+                {
+                    "name": "JRAINBOW1, LED 43"
+                },
+                {
+                    "name": "JRAINBOW1, LED 44"
+                },
+                {
+                    "name": "JRAINBOW1, LED 45"
+                },
+                {
+                    "name": "JRAINBOW1, LED 46"
+                },
+                {
+                    "name": "JRAINBOW1, LED 47"
+                },
+                {
+                    "name": "JRAINBOW1, LED 48"
+                },
+                {
+                    "name": "JRAINBOW1, LED 49"
+                },
+                {
+                    "name": "JRAINBOW1, LED 50"
+                },
+                {
+                    "name": "JRAINBOW1, LED 51"
+                },
+                {
+                    "name": "JRAINBOW1, LED 52"
+                },
+                {
+                    "name": "JRAINBOW1, LED 53"
+                },
+                {
+                    "name": "JRAINBOW1, LED 54"
+                },
+                {
+                    "name": "JRAINBOW1, LED 55"
+                },
+                {
+                    "name": "JRAINBOW1, LED 56"
+                },
+                {
+                    "name": "JRAINBOW1, LED 57"
+                },
+                {
+                    "name": "JRAINBOW1, LED 58"
+                },
+                {
+                    "name": "JRAINBOW1, LED 59"
+                },
+                {
+                    "name": "JRAINBOW1, LED 60"
+                },
+                {
+                    "name": "JRAINBOW1, LED 61"
+                },
+                {
+                    "name": "JRAINBOW1, LED 62"
+                },
+                {
+                    "name": "JRAINBOW1, LED 63"
+                },
+                {
+                    "name": "JRAINBOW1, LED 64"
+                },
+                {
+                    "name": "JRAINBOW1, LED 65"
+                },
+                {
+                    "name": "JRAINBOW1, LED 66"
+                },
+                {
+                    "name": "JRAINBOW1, LED 67"
+                },
+                {
+                    "name": "JRAINBOW1, LED 68"
+                },
+                {
+                    "name": "JRAINBOW1, LED 69"
+                },
+                {
+                    "name": "JRAINBOW1, LED 70"
+                },
+                {
+                    "name": "JRAINBOW1, LED 71"
+                },
+                {
+                    "name": "JRAINBOW1, LED 72"
+                },
+                {
+                    "name": "JRAINBOW1, LED 73"
+                },
+                {
+                    "name": "JRAINBOW1, LED 74"
+                },
+                {
+                    "name": "JRAINBOW1, LED 75"
+                },
+                {
+                    "name": "JRAINBOW1, LED 76"
+                },
+                {
+                    "name": "JRAINBOW1, LED 77"
+                },
+                {
+                    "name": "JRAINBOW1, LED 78"
+                },
+                {
+                    "name": "JRAINBOW1, LED 79"
+                },
+                {
+                    "name": "JRAINBOW1, LED 80"
+                },
+                {
+                    "name": "JRAINBOW1, LED 81"
+                },
+                {
+                    "name": "JRAINBOW1, LED 82"
+                },
+                {
+                    "name": "JRAINBOW1, LED 83"
+                },
+                {
+                    "name": "JRAINBOW1, LED 84"
+                },
+                {
+                    "name": "JRAINBOW1, LED 85"
+                },
+                {
+                    "name": "JRAINBOW1, LED 86"
+                },
+                {
+                    "name": "JRAINBOW1, LED 87"
+                },
+                {
+                    "name": "JRAINBOW1, LED 88"
+                },
+                {
+                    "name": "JRAINBOW1, LED 89"
+                },
+                {
+                    "name": "JRAINBOW1, LED 90"
+                },
+                {
+                    "name": "JRAINBOW1, LED 91"
+                },
+                {
+                    "name": "JRAINBOW1, LED 92"
+                },
+                {
+                    "name": "JRAINBOW1, LED 93"
+                },
+                {
+                    "name": "JRAINBOW1, LED 94"
+                },
+                {
+                    "name": "JRAINBOW1, LED 95"
+                },
+                {
+                    "name": "JRAINBOW1, LED 96"
+                },
+                {
+                    "name": "JRAINBOW1, LED 97"
+                },
+                {
+                    "name": "JRAINBOW1, LED 98"
+                },
+                {
+                    "name": "JRAINBOW1, LED 99"
+                },
+                {
+                    "name": "JRAINBOW1, LED 100"
+                },
+                {
+                    "name": "JRAINBOW1, LED 101"
+                },
+                {
+                    "name": "JRAINBOW1, LED 102"
+                },
+                {
+                    "name": "JRAINBOW1, LED 103"
+                },
+                {
+                    "name": "JRAINBOW1, LED 104"
+                },
+                {
+                    "name": "JRAINBOW1, LED 105"
+                },
+                {
+                    "name": "JRAINBOW1, LED 106"
+                },
+                {
+                    "name": "JRAINBOW1, LED 107"
+                },
+                {
+                    "name": "JRAINBOW1, LED 108"
+                },
+                {
+                    "name": "JRAINBOW1, LED 109"
+                },
+                {
+                    "name": "JRAINBOW1, LED 110"
+                },
+                {
+                    "name": "JRAINBOW1, LED 111"
+                },
+                {
+                    "name": "JRAINBOW1, LED 112"
+                },
+                {
+                    "name": "JRAINBOW1, LED 113"
+                },
+                {
+                    "name": "JRAINBOW1, LED 114"
+                },
+                {
+                    "name": "JRAINBOW1, LED 115"
+                },
+                {
+                    "name": "JRAINBOW1, LED 116"
+                },
+                {
+                    "name": "JRAINBOW1, LED 117"
+                },
+                {
+                    "name": "JRAINBOW1, LED 118"
+                },
+                {
+                    "name": "JRAINBOW1, LED 119"
+                },
+                {
+                    "name": "JRAINBOW1, LED 120"
+                },
+                {
+                    "name": "JRAINBOW2, LED 1"
+                },
+                {
+                    "name": "JRAINBOW2, LED 2"
+                },
+                {
+                    "name": "JRAINBOW2, LED 3"
+                },
+                {
+                    "name": "JRAINBOW2, LED 4"
+                },
+                {
+                    "name": "JRAINBOW2, LED 5"
+                },
+                {
+                    "name": "JRAINBOW2, LED 6"
+                },
+                {
+                    "name": "JRAINBOW2, LED 7"
+                },
+                {
+                    "name": "JRAINBOW2, LED 8"
+                },
+                {
+                    "name": "JRAINBOW2, LED 9"
+                },
+                {
+                    "name": "JRAINBOW2, LED 10"
+                },
+                {
+                    "name": "JRAINBOW2, LED 11"
+                },
+                {
+                    "name": "JRAINBOW2, LED 12"
+                },
+                {
+                    "name": "JRAINBOW2, LED 13"
+                },
+                {
+                    "name": "JRAINBOW2, LED 14"
+                },
+                {
+                    "name": "JRAINBOW2, LED 15"
+                },
+                {
+                    "name": "JRAINBOW2, LED 16"
+                },
+                {
+                    "name": "JRAINBOW2, LED 17"
+                },
+                {
+                    "name": "JRAINBOW2, LED 18"
+                },
+                {
+                    "name": "JRAINBOW2, LED 19"
+                },
+                {
+                    "name": "JRAINBOW2, LED 20"
+                },
+                {
+                    "name": "JRAINBOW2, LED 21"
+                },
+                {
+                    "name": "JRAINBOW2, LED 22"
+                },
+                {
+                    "name": "JRAINBOW2, LED 23"
+                },
+                {
+                    "name": "JRAINBOW2, LED 24"
+                },
+                {
+                    "name": "JRAINBOW2, LED 25"
+                },
+                {
+                    "name": "JRAINBOW2, LED 26"
+                },
+                {
+                    "name": "JRAINBOW2, LED 27"
+                },
+                {
+                    "name": "JRAINBOW2, LED 28"
+                },
+                {
+                    "name": "JRAINBOW2, LED 29"
+                },
+                {
+                    "name": "JRAINBOW2, LED 30"
+                },
+                {
+                    "name": "JRAINBOW2, LED 31"
+                },
+                {
+                    "name": "JRAINBOW2, LED 32"
+                },
+                {
+                    "name": "JRAINBOW2, LED 33"
+                },
+                {
+                    "name": "JRAINBOW2, LED 34"
+                },
+                {
+                    "name": "JRAINBOW2, LED 35"
+                },
+                {
+                    "name": "JRAINBOW2, LED 36"
+                },
+                {
+                    "name": "JRAINBOW2, LED 37"
+                },
+                {
+                    "name": "JRAINBOW2, LED 38"
+                },
+                {
+                    "name": "JRAINBOW2, LED 39"
+                },
+                {
+                    "name": "JRAINBOW2, LED 40"
+                },
+                {
+                    "name": "JRAINBOW2, LED 41"
+                },
+                {
+                    "name": "JRAINBOW2, LED 42"
+                },
+                {
+                    "name": "JRAINBOW2, LED 43"
+                },
+                {
+                    "name": "JRAINBOW2, LED 44"
+                },
+                {
+                    "name": "JRAINBOW2, LED 45"
+                },
+                {
+                    "name": "JRAINBOW2, LED 46"
+                },
+                {
+                    "name": "JRAINBOW2, LED 47"
+                },
+                {
+                    "name": "JRAINBOW2, LED 48"
+                },
+                {
+                    "name": "JRAINBOW2, LED 49"
+                },
+                {
+                    "name": "JRAINBOW2, LED 50"
+                },
+                {
+                    "name": "JRAINBOW2, LED 51"
+                },
+                {
+                    "name": "JRAINBOW2, LED 52"
+                },
+                {
+                    "name": "JRAINBOW2, LED 53"
+                },
+                {
+                    "name": "JRAINBOW2, LED 54"
+                },
+                {
+                    "name": "JRAINBOW2, LED 55"
+                },
+                {
+                    "name": "JRAINBOW2, LED 56"
+                },
+                {
+                    "name": "JRAINBOW2, LED 57"
+                },
+                {
+                    "name": "JRAINBOW2, LED 58"
+                },
+                {
+                    "name": "JRAINBOW2, LED 59"
+                },
+                {
+                    "name": "JRAINBOW2, LED 60"
+                },
+                {
+                    "name": "JRAINBOW2, LED 61"
+                },
+                {
+                    "name": "JRAINBOW2, LED 62"
+                },
+                {
+                    "name": "JRAINBOW2, LED 63"
+                },
+                {
+                    "name": "JRAINBOW2, LED 64"
+                },
+                {
+                    "name": "JRAINBOW2, LED 65"
+                },
+                {
+                    "name": "JRAINBOW2, LED 66"
+                },
+                {
+                    "name": "JRAINBOW2, LED 67"
+                },
+                {
+                    "name": "JRAINBOW2, LED 68"
+                },
+                {
+                    "name": "JRAINBOW2, LED 69"
+                },
+                {
+                    "name": "JRAINBOW2, LED 70"
+                },
+                {
+                    "name": "JRAINBOW2, LED 71"
+                },
+                {
+                    "name": "JRAINBOW2, LED 72"
+                },
+                {
+                    "name": "JRAINBOW2, LED 73"
+                },
+                {
+                    "name": "JRAINBOW2, LED 74"
+                },
+                {
+                    "name": "JRAINBOW2, LED 75"
+                },
+                {
+                    "name": "JRAINBOW2, LED 76"
+                },
+                {
+                    "name": "JRAINBOW2, LED 77"
+                },
+                {
+                    "name": "JRAINBOW2, LED 78"
+                },
+                {
+                    "name": "JRAINBOW2, LED 79"
+                },
+                {
+                    "name": "JRAINBOW2, LED 80"
+                },
+                {
+                    "name": "JRAINBOW2, LED 81"
+                },
+                {
+                    "name": "JRAINBOW2, LED 82"
+                },
+                {
+                    "name": "JRAINBOW2, LED 83"
+                },
+                {
+                    "name": "JRAINBOW2, LED 84"
+                },
+                {
+                    "name": "JRAINBOW2, LED 85"
+                },
+                {
+                    "name": "JRAINBOW2, LED 86"
+                },
+                {
+                    "name": "JRAINBOW2, LED 87"
+                },
+                {
+                    "name": "JRAINBOW2, LED 88"
+                },
+                {
+                    "name": "JRAINBOW2, LED 89"
+                },
+                {
+                    "name": "JRAINBOW2, LED 90"
+                },
+                {
+                    "name": "JRAINBOW2, LED 91"
+                },
+                {
+                    "name": "JRAINBOW2, LED 92"
+                },
+                {
+                    "name": "JRAINBOW2, LED 93"
+                },
+                {
+                    "name": "JRAINBOW2, LED 94"
+                },
+                {
+                    "name": "JRAINBOW2, LED 95"
+                },
+                {
+                    "name": "JRAINBOW2, LED 96"
+                },
+                {
+                    "name": "JRAINBOW2, LED 97"
+                },
+                {
+                    "name": "JRAINBOW2, LED 98"
+                },
+                {
+                    "name": "JRAINBOW2, LED 99"
+                },
+                {
+                    "name": "JRAINBOW2, LED 100"
+                },
+                {
+                    "name": "JRAINBOW2, LED 101"
+                },
+                {
+                    "name": "JRAINBOW2, LED 102"
+                },
+                {
+                    "name": "JRAINBOW2, LED 103"
+                },
+                {
+                    "name": "JRAINBOW2, LED 104"
+                },
+                {
+                    "name": "JRAINBOW2, LED 105"
+                },
+                {
+                    "name": "JRAINBOW2, LED 106"
+                },
+                {
+                    "name": "JRAINBOW2, LED 107"
+                },
+                {
+                    "name": "JRAINBOW2, LED 108"
+                },
+                {
+                    "name": "JRAINBOW2, LED 109"
+                },
+                {
+                    "name": "JRAINBOW2, LED 110"
+                },
+                {
+                    "name": "JRAINBOW2, LED 111"
+                },
+                {
+                    "name": "JRAINBOW2, LED 112"
+                },
+                {
+                    "name": "JRAINBOW2, LED 113"
+                },
+                {
+                    "name": "JRAINBOW2, LED 114"
+                },
+                {
+                    "name": "JRAINBOW2, LED 115"
+                },
+                {
+                    "name": "JRAINBOW2, LED 116"
+                },
+                {
+                    "name": "JRAINBOW2, LED 117"
+                },
+                {
+                    "name": "JRAINBOW2, LED 118"
+                },
+                {
+                    "name": "JRAINBOW2, LED 119"
+                },
+                {
+                    "name": "JRAINBOW2, LED 120"
+                },
+                {
+                    "name": "ONBOARD, LED 1"
+                },
+                {
+                    "name": "ONBOARD, LED 2"
+                },
+                {
+                    "name": "ONBOARD, LED 3"
+                },
+                {
+                    "name": "ONBOARD, LED 4"
+                },
+                {
+                    "name": "ONBOARD, LED 5"
+                },
+                {
+                    "name": "ONBOARD, LED 6"
+                }
+            ],
+            "location": "HID: /dev/hidraw0",
+            "modes": [
+                {
+                    "brightness": 10,
+                    "brightness_max": 10,
+                    "brightness_min": 10,
+                    "color_mode": 1,
+                    "colors_max": 0,
+                    "colors_min": 0,
+                    "direction": 0,
+                    "flags": 32,
+                    "name": "Direct",
+                    "speed": 0,
+                    "speed_max": 0,
+                    "speed_min": 0
+                },
+                {
+                    "brightness": 8,
+                    "brightness_max": 10,
+                    "brightness_min": 0,
+                    "color_mode": 3,
+                    "colors_max": 0,
+                    "colors_min": 0,
+                    "direction": 0,
+                    "flags": 304,
+                    "name": "Static",
+                    "speed": 0,
+                    "speed_max": 0,
+                    "speed_min": 0
+                },
+                {
+                    "brightness": 10,
+                    "brightness_max": 10,
+                    "brightness_min": 0,
+                    "color_mode": 1,
+                    "colors_max": 0,
+                    "colors_min": 0,
+                    "direction": 0,
+                    "flags": 305,
+                    "name": "Breathing",
+                    "speed": 1,
+                    "speed_max": 2,
+                    "speed_min": 0
+                },
+                {
+                    "brightness": 10,
+                    "brightness_max": 10,
+                    "brightness_min": 0,
+                    "color_mode": 1,
+                    "colors_max": 0,
+                    "colors_min": 0,
+                    "direction": 0,
+                    "flags": 433,
+                    "name": "Flashing",
+                    "speed": 1,
+                    "speed_max": 2,
+                    "speed_min": 0
+                },
+                {
+                    "brightness": 10,
+                    "brightness_max": 10,
+                    "brightness_min": 0,
+                    "color_mode": 1,
+                    "colors_max": 0,
+                    "colors_min": 0,
+                    "direction": 0,
+                    "flags": 433,
+                    "name": "Double flashing",
+                    "speed": 1,
+                    "speed_max": 2,
+                    "speed_min": 0
+                },
+                {
+                    "brightness": 10,
+                    "brightness_max": 10,
+                    "brightness_min": 0,
+                    "color_mode": 1,
+                    "colors_max": 0,
+                    "colors_min": 0,
+                    "direction": 0,
+                    "flags": 305,
+                    "name": "Lightning",
+                    "speed": 1,
+                    "speed_max": 2,
+                    "speed_min": 0
+                },
+                {
+                    "brightness": 10,
+                    "brightness_max": 10,
+                    "brightness_min": 0,
+                    "color_mode": 1,
+                    "colors_max": 0,
+                    "colors_min": 0,
+                    "direction": 0,
+                    "flags": 433,
+                    "name": "Meteor",
+                    "speed": 1,
+                    "speed_max": 2,
+                    "speed_min": 0
+                },
+                {
+                    "brightness": 10,
+                    "brightness_max": 10,
+                    "brightness_min": 0,
+                    "color_mode": 3,
+                    "colors_max": 0,
+                    "colors_min": 0,
+                    "direction": 0,
+                    "flags": 401,
+                    "name": "Color ring",
+                    "speed": 1,
+                    "speed_max": 2,
+                    "speed_min": 0
+                },
+                {
+                    "brightness": 10,
+                    "brightness_max": 10,
+                    "brightness_min": 0,
+                    "color_mode": 3,
+                    "colors_max": 0,
+                    "colors_min": 0,
+                    "direction": 0,
+                    "flags": 401,
+                    "name": "Planetary",
+                    "speed": 1,
+                    "speed_max": 2,
+                    "speed_min": 0
+                },
+                {
+                    "brightness": 10,
+                    "brightness_max": 10,
+                    "brightness_min": 0,
+                    "color_mode": 3,
+                    "colors_max": 0,
+                    "colors_min": 0,
+                    "direction": 0,
+                    "flags": 401,
+                    "name": "Double meteor",
+                    "speed": 1,
+                    "speed_max": 2,
+                    "speed_min": 0
+                },
+                {
+                    "brightness": 10,
+                    "brightness_max": 10,
+                    "brightness_min": 0,
+                    "color_mode": 3,
+                    "colors_max": 0,
+                    "colors_min": 0,
+                    "direction": 0,
+                    "flags": 401,
+                    "name": "Energy",
+                    "speed": 1,
+                    "speed_max": 2,
+                    "speed_min": 0
+                },
+                {
+                    "brightness": 10,
+                    "brightness_max": 10,
+                    "brightness_min": 0,
+                    "color_mode": 1,
+                    "colors_max": 0,
+                    "colors_min": 0,
+                    "direction": 0,
+                    "flags": 433,
+                    "name": "Blink",
+                    "speed": 1,
+                    "speed_max": 2,
+                    "speed_min": 0
+                },
+                {
+                    "brightness": 10,
+                    "brightness_max": 10,
+                    "brightness_min": 0,
+                    "color_mode": 3,
+                    "colors_max": 0,
+                    "colors_min": 0,
+                    "direction": 0,
+                    "flags": 401,
+                    "name": "Clock",
+                    "speed": 1,
+                    "speed_max": 2,
+                    "speed_min": 0
+                },
+                {
+                    "brightness": 10,
+                    "brightness_max": 10,
+                    "brightness_min": 0,
+                    "color_mode": 1,
+                    "colors_max": 0,
+                    "colors_min": 0,
+                    "direction": 0,
+                    "flags": 433,
+                    "name": "Color pulse",
+                    "speed": 1,
+                    "speed_max": 2,
+                    "speed_min": 0
+                },
+                {
+                    "brightness": 10,
+                    "brightness_max": 10,
+                    "brightness_min": 0,
+                    "color_mode": 3,
+                    "colors_max": 0,
+                    "colors_min": 0,
+                    "direction": 0,
+                    "flags": 401,
+                    "name": "Color shift",
+                    "speed": 1,
+                    "speed_max": 2,
+                    "speed_min": 0
+                },
+                {
+                    "brightness": 10,
+                    "brightness_max": 10,
+                    "brightness_min": 0,
+                    "color_mode": 1,
+                    "colors_max": 0,
+                    "colors_min": 0,
+                    "direction": 0,
+                    "flags": 433,
+                    "name": "Color wave",
+                    "speed": 1,
+                    "speed_max": 2,
+                    "speed_min": 0
+                },
+                {
+                    "brightness": 10,
+                    "brightness_max": 10,
+                    "brightness_min": 0,
+                    "color_mode": 1,
+                    "colors_max": 0,
+                    "colors_min": 0,
+                    "direction": 0,
+                    "flags": 305,
+                    "name": "Marquee",
+                    "speed": 1,
+                    "speed_max": 2,
+                    "speed_min": 0
+                },
+                {
+                    "brightness": 10,
+                    "brightness_max": 10,
+                    "brightness_min": 0,
+                    "color_mode": 3,
+                    "colors_max": 0,
+                    "colors_min": 0,
+                    "direction": 0,
+                    "flags": 401,
+                    "name": "Rainbow wave",
+                    "speed": 1,
+                    "speed_max": 2,
+                    "speed_min": 0
+                },
+                {
+                    "brightness": 10,
+                    "brightness_max": 10,
+                    "brightness_min": 0,
+                    "color_mode": 1,
+                    "colors_max": 0,
+                    "colors_min": 0,
+                    "direction": 0,
+                    "flags": 433,
+                    "name": "Visor",
+                    "speed": 1,
+                    "speed_max": 2,
+                    "speed_min": 0
+                },
+                {
+                    "brightness": 10,
+                    "brightness_max": 10,
+                    "brightness_min": 0,
+                    "color_mode": 3,
+                    "colors_max": 0,
+                    "colors_min": 0,
+                    "direction": 0,
+                    "flags": 401,
+                    "name": "Rainbow flashing",
+                    "speed": 1,
+                    "speed_max": 2,
+                    "speed_min": 0
+                },
+                {
+                    "brightness": 10,
+                    "brightness_max": 10,
+                    "brightness_min": 0,
+                    "color_mode": 3,
+                    "colors_max": 0,
+                    "colors_min": 0,
+                    "direction": 0,
+                    "flags": 401,
+                    "name": "Color ring double flashing",
+                    "speed": 1,
+                    "speed_max": 2,
+                    "speed_min": 0
+                },
+                {
+                    "brightness": 10,
+                    "brightness_max": 10,
+                    "brightness_min": 0,
+                    "color_mode": 1,
+                    "colors_max": 0,
+                    "colors_min": 0,
+                    "direction": 0,
+                    "flags": 433,
+                    "name": "Stack",
+                    "speed": 1,
+                    "speed_max": 2,
+                    "speed_min": 0
+                },
+                {
+                    "brightness": 10,
+                    "brightness_max": 10,
+                    "brightness_min": 0,
+                    "color_mode": 3,
+                    "colors_max": 0,
+                    "colors_min": 0,
+                    "direction": 0,
+                    "flags": 401,
+                    "name": "Fire",
+                    "speed": 1,
+                    "speed_max": 2,
+                    "speed_min": 0
+                }
+            ],
+            "name": "MSI MPG B550 GAMING PLUS (MS-7C56)",
+            "serial": "A02021090806",
+            "type": 0,
+            "vendor": "MSI",
+            "version": "AP/LD 0.6 / 1.5",
+            "zones": [
+                {
+                    "display_name": "",
+                    "flags": 0,
+                    "leds_count": 1,
+                    "leds_max": 1,
+                    "leds_min": 1,
+                    "matrix_map": {
+                        "height": 0,
+                        "width": 0
+                    },
+                    "name": "JRGB1",
+                    "type": 0
+                },
+                {
+                    "display_name": "",
+                    "flags": 4158,
+                    "leds_count": 120,
+                    "leds_max": 200,
+                    "leds_min": 0,
+                    "matrix_map": {
+                        "height": 0,
+                        "width": 0
+                    },
+                    "name": "JRAINBOW1",
+                    "type": 1
+                },
+                {
+                    "display_name": "",
+                    "flags": 4158,
+                    "leds_count": 120,
+                    "leds_max": 240,
+                    "leds_min": 0,
+                    "matrix_map": {
+                        "height": 0,
+                        "width": 0
+                    },
+                    "name": "JRAINBOW2",
+                    "type": 1
+                },
+                {
+                    "display_name": "",
+                    "flags": 0,
+                    "leds_count": 6,
+                    "leds_max": 6,
+                    "leds_min": 6,
+                    "matrix_map": {
+                        "height": 0,
+                        "width": 0
+                    },
+                    "name": "ONBOARD",
+                    "type": 0
+                }
+            ]
+        }
+    ],
+    "profile_name": "Controller Configuration",
+    "profile_version": 6
+}
