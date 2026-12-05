@@ -79,7 +79,7 @@ _wrangler_accounts=(
   'wrangleraugusto   default    a9bdfd05d7fde688e1e9b869d6cd0396 coody.app › augustobr1to'
   'wranglersp        solarprime c5b5588e03c4e41c12e5d98225841cbf solarprime › solarprime'
   'wranglersplife    solarprime c2311617344d99952cdba0705c62318a solarprime › life-core'
-  'wranglerspaugusto solarprime e67f7da78849db28c71b689da2f5c7d3 solarprime › conta pessoal do login'
+  'wranglerspaugusto solarprime e67f7da78849db28c71b689da2f5c7d3 solarprime › personal account of the login'
   'wranglersc        spaceclass 0b8449394d72e4d2dc4925507118e19c spaceclass › spaceclass'
 )
 for _row in "${_wrangler_accounts[@]}"; do
@@ -96,18 +96,18 @@ wrangler() {
     return
   fi
   local name profile account label cmd row i=1 choice
-  echo 'Qual conta do Cloudflare?'
+  echo 'Which Cloudflare account?'
   for row in "${_wrangler_accounts[@]}"; do
     read -r name profile account label <<<"$row"
     printf '%2d) %-18s %s\n' "$i" "$name" "$label"
     ((i++))
   done
-  read -rp 'Conta (número): ' choice || return
+  read -rp 'Account (number): ' choice || return
   if [[ ! $choice =~ ^[0-9]+$ ]] || ((choice < 1 || choice > ${#_wrangler_accounts[@]})); then
     return 1
   fi
   read -r name profile account label <<<"${_wrangler_accounts[choice - 1]}"
-  echo 'Comando do wrangler (vazio = lista de comandos):'
+  echo 'Wrangler command (empty = list of commands):'
   read -erp "$name › " cmd || return
   history -s -- "$name $cmd" # ↑ recalls the direct form
   # The command is split like a shell line, quotes included, as typed.

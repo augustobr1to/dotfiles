@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
-"""Grava cor fixa nas zonas RGB da placa-mae MSI (Mystic Light, pacote de 185 bytes).
+"""Set a static colour on the RGB zones of the MSI motherboard (Mystic Light, 185-byte report).
 
-Uso: rgb-board [--no-save] ZONA=RRGGBB ...
-Zonas: JRGB1 JRAINBOW1 JRAINBOW2 ONBOARD
+Usage: rgb-board [--no-save] ZONE=RRGGBB ...
+Zones: JRGB1 JRAINBOW1 JRAINBOW2 ONBOARD
 
-Fala direto com o controlador em vez de usar o openrgb: o CLI do OpenRGB 1.1 alterna
-o resultado nesta placa (reaplicar o mesmo tema grava preto). Aqui o pacote atual e
-lido, so as zonas pedidas sao alteradas, e o resultado e conferido por leitura.
-Com o save ligado (padrao) o controlador guarda as cores e as mostra desde a energizacao.
+Talks to the controller directly instead of going through openrgb: the OpenRGB 1.1 CLI
+alternates on this board (applying the same colours again writes black). Here the
+current report is read, only the requested zones change, and the result is checked by
+reading it back. With saving on (the default) the controller stores the colours and
+shows them from power-on.
 """
 import fcntl
 import glob
@@ -21,7 +22,7 @@ HIDIOCSFEATURE = 0xC0004806 | (SIZE << 16)
 HIDIOCGFEATURE = 0xC0004807 | (SIZE << 16)
 STATIC = 1
 SAVE_OFFSET = 184
-# Cada bloco: efeito, cor (3), velocidade/brilho, cor2 (3), flags, reserva.
+# Each block: effect, colour (3), speed/brightness, colour 2 (3), flags, reserved.
 ZONES = {
     "JRGB1": [1],
     "JRAINBOW1": [31],
@@ -35,7 +36,7 @@ def find_device():
         with open(uevent) as fh:
             if USB_ID in fh.read().upper():
                 return "/dev/" + uevent.split("/")[4]
-    sys.exit("rgb-board: controlador Mystic Light nao encontrado")
+    sys.exit("rgb-board: Mystic Light controller not found")
 
 
 def read(dev):
@@ -43,14 +44,14 @@ def read(dev):
     buf[0] = REPORT_ID
     fcntl.ioctl(dev, HIDIOCGFEATURE, buf, True)
     if buf[0] != REPORT_ID:
-        sys.exit("rgb-board: resposta inesperada do controlador")
+        sys.exit("rgb-board: unexpected reply from the controller")
     return buf
 
 
 def describe(buf):
     return " ".join(
         "%s=%02X%02X%02X" % (name, *buf[offs[0] + 1 : offs[0] + 4]) if buf[offs[0]] == STATIC and buf[offs[0] + 8] & 0x80
-        else "%s=efeito%d" % (name, buf[offs[0]])
+        else "%s=effect%d" % (name, buf[offs[0]])
         for name, offs in ZONES.items()
     )
 
@@ -71,23 +72,23 @@ def main():
 
     with open(find_device(), "rb+", buffering=0) as dev:
         packet = read(dev)
-        print("rgb-board: antes  " + describe(packet))
+        print("rgb-board: before " + describe(packet))
         for zone, color in wanted.items():
             for off in ZONES[zone]:
                 packet[off] = STATIC
                 packet[off + 1 : off + 4] = color
                 packet[off + 5 : off + 8] = color
-                packet[off + 8] |= 0x80  # usa a cor escolhida, nao o arco-iris
+                packet[off + 8] |= 0x80  # use the chosen colour, not the rainbow
                 packet[off + 9] = 0
         packet[SAVE_OFFSET] = 1 if save else 0
         fcntl.ioctl(dev, HIDIOCSFEATURE, packet, True)
         time.sleep(0.5)
         after = read(dev)
-        print("rgb-board: depois " + describe(after))
+        print("rgb-board: after  " + describe(after))
         for zone, color in wanted.items():
             for off in ZONES[zone]:
                 if after[off] != STATIC or bytes(after[off + 1 : off + 4]) != color or not after[off + 8] & 0x80:
-                    sys.exit("rgb-board: a zona %s nao ficou com a cor pedida" % zone)
+                    sys.exit("rgb-board: zone %s did not take the requested colour" % zone)
 
 
 if __name__ == "__main__":

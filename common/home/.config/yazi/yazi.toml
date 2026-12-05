@@ -6,7 +6,7 @@ prepend_previewers = [
 
 [opener]
 glow = [
-    { run = 'glow -p "$@"', block = true, desc = "Ler com Glow" },
+    { run = 'glow -p "$@"', block = true, desc = "Read with Glow" },
 ]
 
 [open]

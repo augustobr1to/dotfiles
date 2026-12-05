@@ -75,7 +75,7 @@ temp_source = { temp_name = "temp1", device_uid = "e9673a62ca661a244bf21bb335d88
 
 [[profiles]]
 uid = "p-case-cpu"
-name = "Gabinete por CPU"
+name = "Case by CPU"
 p_type = "Graph"
 function_uid = "fn-smooth"
 speed_profile = [[50.0, 35], [65.0, 50], [80.0, 80], [90.0, 100]]
@@ -83,7 +83,7 @@ temp_source = { temp_name = "temp1", device_uid = "e9673a62ca661a244bf21bb335d88
 
 [[profiles]]
 uid = "p-case-gpu"
-name = "Gabinete por GPU"
+name = "Case by GPU"
 p_type = "Graph"
 function_uid = "fn-smooth"
 speed_profile = [[55.0, 35], [70.0, 55], [85.0, 85], [95.0, 100]]
@@ -91,7 +91,7 @@ temp_source = { temp_name = "temp2", device_uid = "34ac133e3b26ef02e4f7f42537046
 
 [[profiles]]
 uid = "p-case"
-name = "Gabinete (max CPU/GPU)"
+name = "Case (max of CPU/GPU)"
 p_type = "Mix"
 function_uid = "0"
 member_profile_uids = ["p-case-cpu", "p-case-gpu"]
@@ -106,7 +106,7 @@ f_type = "Identity"
 
 [[functions]]
 uid = "fn-smooth"
-name = "Suave (media movel)"
+name = "Smooth (moving average)"
 f_type = "Standard"
 duty_minimum = 2
 duty_maximum = 100
