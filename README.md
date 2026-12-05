@@ -33,8 +33,8 @@ Both kinds of layer have the same shape, and every part is optional:
 2. Clone and apply:
 
    ```sh
-   git clone https://github.com/augustobr1to/dotfiles.git ~/Work/augusto/dotfiles
-   cd ~/Work/augusto/dotfiles
+   git clone https://github.com/augustobr1to/dotfiles.git ~/Work/augusto/git/dotfiles
+   cd ~/Work/augusto/git/dotfiles
    ./dot apply --dry-run   # shows what would change
    ./dot apply             # asks for the sudo password
    ```
@@ -75,6 +75,8 @@ Secrets are not in this repository, so these have to be redone by hand:
   the file into `hosts/<hostname>/system/`; if the repository is right, run
   `./dot apply --only system`.
 - **Theme**: `common/post.sh` names the theme that `apply` restores.
+- **Moving this clone**: the links in `$HOME` point into it, so run
+  `./dot apply --only home` from the new location right after moving it.
 
 ## Not covered
 
