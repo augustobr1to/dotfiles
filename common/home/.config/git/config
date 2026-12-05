@@ -31,6 +31,12 @@
 	# GitHub noreply address: commits link to the account without exposing a mailbox
 	email = augustobr1to@users.noreply.github.com
 	useConfigOnly = true     # Never guess an identity from user@hostname
+[credential "https://github.com"]
+	helper = 
+	helper = !/usr/bin/gh auth git-credential
+[credential "https://gist.github.com"]
+	helper = 
+	helper = !/usr/bin/gh auth git-credential
 [include]
 	# Machine-local settings and identities for work and client projects.
 	# Not tracked; see config.local.example. Kept last so it can override the above.
