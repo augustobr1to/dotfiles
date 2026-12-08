@@ -1,0 +1,53 @@
+# Optional packages: `dot apply` offers the ones not installed yet as a checklist
+# and remembers each answer per machine; `dot optional` asks again.
+# Format: <package> <description>. Prefix AUR packages with aur:.
+
+# Languages and build tools
+go                     Go toolchain (go build, go install)
+rustup                 Rust toolchain manager (rustc, cargo)
+bun                    Bun JavaScript runtime and package manager
+ant                    Apache Ant, Java build tool for build.xml projects
+bats                   Bash Automated Testing System: tests for shell scripts
+shellcheck             Linter that finds bugs in shell scripts
+git-lfs                Git Large File Storage, for repositories with big binary files
+
+# Agents and GitHub
+gemini-cli             Google Gemini CLI coding agent
+aur:gh-dash            Terminal dashboard for GitHub pull requests and issues (config in repo)
+aur:gitkraken-cli      GitKraken CLI (gk): work items, PRs and AI commit tools
+
+# Cloud and infrastructure
+wrangler               Cloudflare Workers CLI (the wrangler* account aliases need it)
+cloudflared            Cloudflare Tunnel client
+aws-cli-v2             AWS command line (S3, EC2, Lightsail)
+azure-cli              Azure command line (az)
+terraform              Terraform infrastructure as code
+aur:infisical-bin      Infisical CLI: pull secrets into env vars and .env files
+aur:mcp-grafana        MCP server that lets coding agents query Grafana
+
+# Databases and file formats
+mariadb-clients        MariaDB/MySQL command-line client (mysql, mysqldump)
+aur:mdbtools           Read Microsoft Access .mdb/.accdb files (mdb-export, mdb-tables)
+aur:libredwg           Read and convert AutoCAD DWG files (dwg2dxf, dwgread)
+xmlsec                 XML signatures and encryption (xmlsec1), used by SAML tooling
+
+# Terminal and files
+yazi                   Terminal file manager (config with Markdown preview in repo)
+glow                   Markdown renderer for the terminal (yazi's Markdown preview uses it)
+unarchiver             unar/lsar: extract almost any archive format
+aur:witr               "Why is this running?": explains where a process or port comes from
+
+# Media and devices
+sox                    Audio conversion and effects from the command line
+scrcpy                 Mirror and control an Android phone from the desktop
+android-tools          adb and fastboot for Android devices
+aur:ndi-sdk            NDI SDK: video over IP between machines and apps
+
+# Security and remote access
+clamav                 ClamAV antivirus scanner, on demand (clamscan)
+putty                  PuTTY tools, e.g. puttygen to convert .ppk keys
+
+# Apps and fonts
+aur:warp-terminal-bin  Warp terminal
+ttf-firacode-nerd      FiraCode Nerd Font
+ttf-meslo-nerd         Meslo Nerd Font

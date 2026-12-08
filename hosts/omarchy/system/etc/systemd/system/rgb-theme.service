@@ -1,0 +1,12 @@
+[Unit]
+Description=RGB devices in the colour of the current Omarchy theme
+After=systemd-modules-load.service suspend.target hibernate.target
+RequiresMountsFor=/home/augusto
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/rgb-theme /home/augusto/.local/state/omarchy/current/theme
+TimeoutStartSec=120
+
+[Install]
+WantedBy=multi-user.target suspend.target hibernate.target

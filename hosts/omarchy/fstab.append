@@ -1,0 +1,4 @@
+# Data disks, added to /etc/fstab by post.sh when their UUID is not there yet.
+# nofail: a missing disk does not block the boot.
+UUID=f405f44f-824d-4718-baef-d6c3a3137dbd	/run/media/augusto/storage-01	ext4	defaults,noatime,nofail,x-systemd.device-timeout=10s	0 2
+UUID=175a21a7-aa36-4161-b783-1a8602f63206	/run/media/augusto/storage-02	ext4	defaults,noatime,nofail,x-systemd.device-timeout=10s	0 2
