@@ -1,6 +1,15 @@
 {
+  "icon_theme": {
+    "mode": "system",
+    "light": "Zed (Default)",
+    "dark": "Zed (Default)"
+  },
   "cli_default_open_behavior": "existing_window",
-  "theme": "Omazed",
+  "theme": {
+    "mode": "system",
+    "light": "Gruvbox Light",
+    "dark": "Gruvbox Dark"
+  },
   "buffer_font_family": "JetBrainsMono Nerd Font",
   "ui_font_size": 16,
   "buffer_font_size": 15,
@@ -10,7 +19,7 @@
     "anthropic_retention": false
   },
   "session": {
-    "trust_all_worktrees": false
+    "trust_all_worktrees": true
   },
   "agent_servers": {
     "codex-acp": {

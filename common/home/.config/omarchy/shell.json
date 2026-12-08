@@ -58,17 +58,38 @@
       ],
       "right": [
         {
-          "hidden": [
-            "chrome_status_icon_1"
-          ],
           "id": "omarchy.tray",
-          "pinned": []
+          "pinned": [],
+          "hidden": [
+            "hex",
+            "chrome_status_icon_1",
+            "steam"
+          ]
+        },
+        {
+          "id": "augustobr1to.omagaming"
+        },
+        {
+          "id": "augustobr1to.omaincus"
+        },
+        {
+          "id": "augustobr1to.omadocker",
+          "context": ""
+        },
+        {
+          "gliffHosts": "",
+          "id": "augustobr1to.omascale"
         },
         {
           "id": "omarchy.keyboard-layout"
         },
         {
-          "id": "omarchy.agents"
+          "id": "omarchy.agents",
+          "providers": {
+            "codex": {
+              "enabled": true
+            }
+          }
         },
         {
           "id": "omarchy.bluetooth"
@@ -89,11 +110,7 @@
           "id": "omarchy.power"
         }
       ],
-      "tray": [
-        {
-          "id": "superwhisper.panel"
-        }
-      ]
+      "tray": []
     },
     "position": "top"
   },
@@ -104,6 +121,11 @@
       "google-chrome",
       "omacalc",
       "omawrite",
+      "dev.zed.Zed",
+      "chatgpt",
+      "com.anthropic.Claude",
+      "antigravity",
+      "com.mitchellh.ghostty",
       "X",
       "YouTube"
     ],
